@@ -5,11 +5,8 @@ from datetime import datetime
 TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 
-tasks = {
-    "06:00": "Good Morning - Start your day! ☀️",
-    "14:00": "Good Afternoon - Take a short break! 🍵",
-    "18:00": "Good Evening - Wrap up your work! 🌇"
-}
+tasks={f"{h:02d}:{m:02d}": f"this is {h:02d}:{m:02d}" for h in range(24) for m in range(60)}
+
 
 now = datetime.now().strftime("%H:%M")
 
